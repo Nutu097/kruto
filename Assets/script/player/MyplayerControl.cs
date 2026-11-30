@@ -61,6 +61,7 @@ public class MyplayerControl : MonoBehaviour
 	{
 		if (_isDead) return;
 		_interactor.GetInteractInput();
+		Debug.Log("Interact input received in MyplayerControl");
 	}
 	private void OnShiftInput(bool isPressed)
 	{

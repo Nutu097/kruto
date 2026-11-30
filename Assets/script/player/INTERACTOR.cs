@@ -23,6 +23,7 @@ public class INTERACTOR : MonoBehaviour
 			if (colliders[0].TryGetComponent(out IInteractable interactable))
 			{
 				_interactable = interactable;
+				
 			}
 			else
 			{
@@ -39,6 +40,7 @@ public class INTERACTOR : MonoBehaviour
 	public void GetInteractInput()
 	{
 		_interactable?.Interact(gameObject);
+		Debug.Log("Interacted with: " + _interactable);
 	}
 
 

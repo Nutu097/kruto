@@ -33,6 +33,7 @@ public class Event_Bus
 	public void OnInteractTrigger( )
 	{
 		OnInteractPressed?.Invoke();
+		Debug.Log("Interact Triggered");
 	}
 	public void OnAttackTrigger(bool isPressed)
 	{

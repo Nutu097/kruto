@@ -63,10 +63,7 @@ public class my_input_manger : MonoBehaviour
 	{
 
 	}
-	public void OnInteract(CallbackContext input)
-	{
-
-	}
+	
 	public void OnCrouch(CallbackContext input)
 	{
 
