@@ -1,14 +1,22 @@
 using UnityEditorInternal;
 using UnityEngine;
-
+using UnityEngine.AI;
+//COPY!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+[RequireComponent(typeof(NavMeshAgent))]
 public abstract class NPCBAse : MonoBehaviour
 {
-  public NPCType _Type { get; private set; }
-  public NPCName _Name { get; private set; }
-	public  virtual void Initialize(NPSStats stats)
+	public NPCType _Type { get; private set; }
+	public NPCName _Name { get; private set; }
+	[SerializeField] protected NPCMover _Mover;
+	private void Start()
+	{
+		_Mover.Initialized(5f);
+	}
+	public virtual void Initialize(NPSStats stats)
 	{
 		_Type = stats.Type;
 		_Name = stats.Name;
+		_Mover.Initialized(stats.Speed);
 	}
 	protected abstract void OnTickAi(float deltaTime);
 	protected abstract void OnTickPhisycs(float deltaTime);
@@ -19,7 +27,7 @@ public abstract class NPCBAse : MonoBehaviour
 	}
 	private void FixedUpdate()
 	{
-	OnTickPhisycs(Time.fixedDeltaTime);
+		OnTickPhisycs(Time.fixedDeltaTime);
 	}
 	private void LateUpdate()
 	{
