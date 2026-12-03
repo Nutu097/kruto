@@ -6,7 +6,7 @@ public class NPCMover : MonoBehaviour
 {
 	private Transform _target;
 	private float _speed = 1f;
-	private Vector3 _startPosition;
+	public Vector3 _startPosition{ get; private set; }
 	[SerializeField] private float _patrolRadius = 5f;
 	[SerializeField] private NavMeshAgent _Agent;
 	private Vector3 _targetPosition;
@@ -23,6 +23,14 @@ public class NPCMover : MonoBehaviour
 			_Agent.SetDestination(_targetPosition);
 
 		}
+	}
+	public bool IsTargetReached()
+	{
+		if (_Agent.remainingDistance <= _Agent.stoppingDistance && !_Agent.pathPending)
+		{
+			return true;
+		}
+		return false;
 	}
 	public void GetDestionationPoint(Transform cord)
 	{

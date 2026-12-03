@@ -7,6 +7,7 @@ public abstract class NPCBAse : MonoBehaviour
 {
 	public NPCType _Type { get; private set; }
 	public NPCName _Name { get; private set; }
+	public AIState _CurrentState { get; protected set; }
 	[SerializeField] protected NPCMover _Mover;
 	private void Start()
 	{
@@ -17,6 +18,14 @@ public abstract class NPCBAse : MonoBehaviour
 		_Type = stats.Type;
 		_Name = stats.Name;
 		_Mover.Initialized(stats.Speed);
+	}
+	protected void ChangeState(AIState aIstate)
+	{
+	if (_CurrentState == aIstate)
+		{
+			return;
+		}
+		_CurrentState = aIstate;
 	}
 	protected abstract void OnTickAi(float deltaTime);
 	protected abstract void OnTickPhisycs(float deltaTime);
@@ -33,4 +42,13 @@ public abstract class NPCBAse : MonoBehaviour
 	{
 		OnTickAnim(Time.deltaTime);
 	}
+	
 }
+public enum AIState
+{
+	Idle,
+	Patrol,
+	Chase,
+	Attack
+}
+

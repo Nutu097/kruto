@@ -4,7 +4,19 @@ public class NPC : NPCBAse
 {
     protected override void OnTickAi(float deltaTime)
 	{
-		// Implement AI logic here
+		switch (_CurrentState)
+		{
+			case AIState.Idle:
+				break;
+			case AIState.Patrol:
+				break;
+			case AIState.Chase:
+				break;
+			case AIState.Attack:
+				break;
+			default:
+				break;
+		}
 	}
 	protected override void OnTickAnim(float deltaTime)
 	{
@@ -14,4 +26,5 @@ public class NPC : NPCBAse
 	{
 
 	}
+	
 }
