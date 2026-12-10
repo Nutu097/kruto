@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEditorInternal;
 using UnityEngine;
 using UnityEngine.AI;
-//COPY!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
 [RequireComponent(typeof(NavMeshAgent))]
 public abstract class NPCBAse : MonoBehaviour
 {
@@ -14,15 +14,20 @@ public abstract class NPCBAse : MonoBehaviour
 	[SerializeField] protected NPCMover _Mover;
 	protected List<PotrulPoint> _points = new List<PotrulPoint>();
 	protected int _currentPointIndex = -1;
+	protected float _lifeRadius = 10f;
+	protected float _SingleRadius = 1f;
+	protected float _timer = 0f;
+	protected float _lastPointTime = 0f;
+	protected float _idleChance = 0.5f;
 	private void Start()
 	{
-		_Mover.Initialized(5f);
+		_Mover.Initialized(5, _lifeRadius, 1);
 	}
 	public virtual void Initialize(NPSStats stats)
 	{
 		_Type = stats.Type;
 		_Name = stats.Name;
-		_Mover.Initialized(stats.Speed);
+		_Mover.Initialized(stats.Speed, _lifeRadius, 1f);
 	}
 	protected void ChangeState(AIState aIstate)
 	{
@@ -31,6 +36,19 @@ public abstract class NPCBAse : MonoBehaviour
 			return;
 		}
 		_CurrentState = aIstate;
+	}
+	private bool timer()
+	{
+	bool boolt = false;
+		_lastPointTime -= Time.deltaTime;
+		if (_lastPointTime >- _timer)
+		{
+			boolt = true;
+			_lastPointTime = 0f;
+		}
+		return true;
+		
+		
 	}
 	protected abstract void OnTickAi(float deltaTime);
 	protected abstract void OnTickPhisycs(float deltaTime);

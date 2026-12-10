@@ -1,6 +1,6 @@
 using NUnit.Framework;
 using System.Collections.Generic;
-using Unity.VisualScripting;
+
 using UnityEngine;
 
 public class Enemy : NPCBAse
@@ -9,7 +9,7 @@ public class Enemy : NPCBAse
 	protected override void OnTickAi(float deltaTime)
 	{
 		FindPlayer();
-		
+
 		switch (_CurrentState)
 		{
 			case AIState.Idle:
@@ -29,20 +29,33 @@ public class Enemy : NPCBAse
 	}
 
 	private void CheackPatrol()
-	{ 
-	if (_Mover.IsTargetReached())
+	{
+		if (!ONCheckNumberOfPoint())
 		{
+			ChangeState(AIState.Idle);
+			return;
+		}
+		if (_Mover.IsTargetReached())
+		{
+			float rd = Random.Range(0f, 1f);
+			if (rd < _idleChance)
+			{
+				return;
+			}
+			Debug.Log("Reached Point of Interest");
 			if (_currentPointIndex != -1)
 			{
 				_points.RemoveAt(_currentPointIndex);
 			}
-			//встановити  індекс 
+			if (!ONCheckNumberOfPoint()) return;
 
-			//ChangeState(AIState.Idle);
+			_currentPointIndex = Random.Range(0, _points.Count);
+			_Mover.GetDestionationPoint(_points[_currentPointIndex].transform);
 		}
 
+
 	}
-	private void FindPointOfInterest() 
+	private void FindPointOfInterest()
 	{
 		Collider[] collider = Physics.OverlapSphere(_Mover._startPosition, 10f);
 		foreach (Collider col in collider)
@@ -52,14 +65,15 @@ public class Enemy : NPCBAse
 			{
 				_points.Add(point);
 			}
-			
-			
+
+
 		}
 		if (ONCheckNumberOfPoint())
 		{
-		ChangeState(AIState.Patrol);
+			Debug.Log("Found Point of Interest");
+			ChangeState(AIState.Patrol);
 		}
-		
+
 
 	}
 	private bool ONCheckNumberOfPoint()
@@ -69,7 +83,7 @@ public class Enemy : NPCBAse
 	}
 	protected override void OnTickAnim(float deltaTime)
 	{
-		
+
 	}
 	protected override void OnTickPhisycs(float deltaTime)
 	{
@@ -84,11 +98,7 @@ public class Enemy : NPCBAse
 			{
 				_Mover.GetDestionationPoint(cont.transform);
 				ChangeState(AIState.Chase);
-			}
-			else
-			{
-				_Mover.GetDestionationPoint(null);
-				ChangeState(AIState.Idle);
+
 			}
 		}
 	}
