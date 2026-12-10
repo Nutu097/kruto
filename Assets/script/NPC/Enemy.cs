@@ -1,3 +1,6 @@
+using NUnit.Framework;
+using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Enemy : NPCBAse
@@ -24,11 +27,18 @@ public class Enemy : NPCBAse
 		}
 
 	}
+
 	private void CheackPatrol()
 	{ 
 	if (_Mover.IsTargetReached())
 		{
-			ChangeState(AIState.Idle);
+			if (_currentPointIndex != -1)
+			{
+				_points.RemoveAt(_currentPointIndex);
+			}
+			//встановити  індекс 
+
+			//ChangeState(AIState.Idle);
 		}
 
 	}
@@ -36,18 +46,25 @@ public class Enemy : NPCBAse
 	{
 		Collider[] collider = Physics.OverlapSphere(_Mover._startPosition, 10f);
 		foreach (Collider col in collider)
+
 		{
 			if (col.gameObject.TryGetComponent<PotrulPoint>(out PotrulPoint point))
 			{
-				_Mover.GetDestionationPoint(point.transform);
-				ChangeState(AIState.Patrol);
+				_points.Add(point);
 			}
-			else
-			{
-				_Mover.GetDestionationPoint(null);
-				ChangeState(AIState.Idle);
-			}
+			
+			
 		}
+		if (ONCheckNumberOfPoint())
+		{
+		ChangeState(AIState.Patrol);
+		}
+		
+
+	}
+	private bool ONCheckNumberOfPoint()
+	{
+		return _points.Count > 0;
 
 	}
 	protected override void OnTickAnim(float deltaTime)

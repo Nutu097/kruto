@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEditorInternal;
 using UnityEngine;
 using UnityEngine.AI;
@@ -8,7 +10,10 @@ public abstract class NPCBAse : MonoBehaviour
 	public NPCType _Type { get; private set; }
 	public NPCName _Name { get; private set; }
 	public AIState _CurrentState { get; protected set; }
+
 	[SerializeField] protected NPCMover _Mover;
+	protected List<PotrulPoint> _points = new List<PotrulPoint>();
+	protected int _currentPointIndex = -1;
 	private void Start()
 	{
 		_Mover.Initialized(5f);
