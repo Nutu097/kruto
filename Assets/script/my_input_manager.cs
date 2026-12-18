@@ -89,6 +89,14 @@ public class my_input_manger : MonoBehaviour
 			Debug.Log("Shift key released");
 		}
 	}
+	public void OnInventoryPressed(CallbackContext input)
+	{
+		if (input.started)
+		{
+			_eventBus?.oninventoryTrigger();
+			Debug.Log("Inventory button pressed");
+		}
+	}
 
 
 }

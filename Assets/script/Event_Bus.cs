@@ -11,9 +11,12 @@ public class Event_Bus
 	public event Action <GameState> OnGameStateChanged;
 	public event Action <GameState> GameChangeRequest;
 	public event Action<UiState> OnUiStateChanged;
-	
+	public event Action<UASubState> OnUiSubStateChanged;
+	public event Action OnInventaryPressed;
 	public event Action<ButtonType> OnButtonClick;
 	public event Action OnInteractPressed;
+	
+
 
 
 	public void TriggerMove(Vector2 data)
@@ -56,9 +59,17 @@ public class Event_Bus
 	{
 		OnUiStateChanged?.Invoke(newState);
 	}
+	public void OnUiSubStateChangeTrigger(UASubState newState)
+	{
+		OnUiSubStateChanged?.Invoke(newState);
+	}
 	public void OnButtonClickTrigger(ButtonType buttonType)
 	{
 		OnButtonClick?.Invoke(buttonType);
 	}
-
+	public void oninventoryTrigger()
+	{
+		OnInventaryPressed?.Invoke();
+		
+	}
 }   

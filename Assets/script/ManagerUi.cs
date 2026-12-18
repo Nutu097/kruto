@@ -4,12 +4,16 @@ using UnityEngine.UI;
 public class ManagerUi : MonoBehaviour
 {
 	public Event_Bus _eventBus { get; private set; }
+	
 	public UiState _currentUiState { get; private set; } = UiState.SYSTEM;
+	public UASubState _currentSubUiState { get; private set; } = UASubState.GAMEPLAY;
 	public void Init(Event_Bus eventBus)
 	{
 		_eventBus = eventBus;
 		_eventBus.OnButtonClick += GetButtonTypes;
 		_eventBus.OnGameStateChanged += OnGameStateChanged;
+		_eventBus.OnInventaryPressed += OnInventoryRequest;
+		
 	}
 	
 	private void OnGameStateChanged(GameState newState)
@@ -24,10 +28,10 @@ public class ManagerUi : MonoBehaviour
 				break;
 		}
 	}
-	private void UiChangeRequest(UiState newState)
+	private void  UiSubChangeRequest(UASubState newState)
 	{
-		if (_currentUiState == newState) return;
-		switch (newState)
+		if (_currentUiState != UiState.GAME) return;
+		/*switch (newState)
 		{
 			case UiState.GAME:
 			UiChangeRequest(UiState.GAME);
@@ -38,9 +42,38 @@ public class ManagerUi : MonoBehaviour
 			case UiState.LOADING:
 				UiChangeRequest(UiState.LOADING); 
 				break;
+		}*/
+		_currentSubUiState = newState;
+		_eventBus.OnUiSubStateChangeTrigger(newState);
+	}
+	private void UiChangeRequest(UiState newState)
+	{
+		if (_currentUiState == newState) return;
+		switch (newState)
+		{
+			case UiState.GAME:
+				break;
+			case UiState.MENU:
+				break;
+			case UiState.SYSTEM:
+				break;
+			case UiState.LOADING:
+				break;
+			
 		}
 		_currentUiState = newState;
 		_eventBus.OnUiStateChangeTrigger(newState);
+	}
+	private void OnInventoryRequest()
+	{
+		if (_currentSubUiState == UASubState.GAMEPLAY)
+		{
+			UiSubChangeRequest(UASubState.INVENTORY);
+		}
+		else if (_currentSubUiState == UASubState.INVENTORY)
+		{
+			UiSubChangeRequest(UASubState.GAMEPLAY);
+		}
 	}
 	private void GetButtonTypes(ButtonType buttonType)
 	{
@@ -67,5 +100,12 @@ public enum UiState
 	SYSTEM = 0,
 	GAME = 1,
 	MENU = 2,
-	LOADING = 3
+	LOADING = 3,
+}
+
+public enum  UASubState
+{
+	GAMEPLAY = 0,
+	INVENTORY = 1,
+	pause = 2,
 }

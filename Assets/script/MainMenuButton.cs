@@ -9,6 +9,7 @@ public class MainMenuButton : defoltButton, IPointerEnterHandler, IPointerExitHa
 	[SerializeField] private float _scaleTime = 0.15f;
 	[SerializeField] private Ease _scaleEase = Ease.OutQuad;
 	[SerializeField] private Ease _DEscaleEase = Ease.InQuad;
+	[SerializeField] protected ButtonType _Type;
 	private Sequence _clickSequence;
 	private Tween _scaleTween;
 
@@ -16,6 +17,7 @@ public class MainMenuButton : defoltButton, IPointerEnterHandler, IPointerExitHa
 	{
 		base.Initialize();
 		_originalScale = transform.localScale;
+		SetText();
 	}
 	protected override void Deinitialize()
 	{
@@ -32,6 +34,10 @@ public class MainMenuButton : defoltButton, IPointerEnterHandler, IPointerExitHa
 		base.SandPayLoad();
 		PLayClickAnim();
 
+	}
+	private void SetText()
+	{
+		_text.text = _Type.ToString();
 	}
 	private void SendEvent()
 	{

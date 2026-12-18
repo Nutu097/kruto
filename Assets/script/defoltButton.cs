@@ -5,8 +5,8 @@ using UnityEngine.UI;
 public abstract class defoltButton : MonoBehaviour
 {
 	[SerializeField] private Button _button;
-	[SerializeField] private TMP_Text _text;
-	[SerializeField] protected ButtonType _Type;
+	[SerializeField] protected TMP_Text _text;
+	
 	protected Event_Bus event_Bus;
 	
 	private void Awake()
@@ -17,7 +17,7 @@ public abstract class defoltButton : MonoBehaviour
 	{
 		event_Bus = GameManager.Instance._eventBus;
 		_button.onClick.AddListener(SandPayLoad);
-		SetText();
+		
 	}
 	protected virtual void Deinitialize()
 	{
@@ -28,10 +28,7 @@ public abstract class defoltButton : MonoBehaviour
 	{
 		Deinitialize();
 	}
-	private void SetText()
-	{
-		_text.text = _Type.ToString();
-	}
+	
 	protected virtual void SandPayLoad()
 	{
 		
