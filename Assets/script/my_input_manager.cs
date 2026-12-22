@@ -79,14 +79,14 @@ public class my_input_manger : MonoBehaviour
 
 		{
 			OnShiftPressed?.Invoke(true);
-			Debug.Log("Shift key pressed");
+			
 		}
 
 		else if (input.canceled)
 
 		{
 			OnShiftPressed?.Invoke(false);
-			Debug.Log("Shift key released");
+			
 		}
 	}
 	public void OnInventoryPressed(CallbackContext input)
@@ -94,9 +94,16 @@ public class my_input_manger : MonoBehaviour
 		if (input.started)
 		{
 			_eventBus?.oninventoryTrigger();
-			Debug.Log("Inventory button pressed");
+			
 		}
 	}
-
+	public void OnPausePressed(CallbackContext input)
+	{
+		if (input.started)
+		{
+			_eventBus?.OnPauseTrigger();
+			
+		}
+	}
 
 }

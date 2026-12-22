@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class inventory : defoltButton
+public class inventoryCell : defoltButton
 {
 	protected override void Initialize()
 	{

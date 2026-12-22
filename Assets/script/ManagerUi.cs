@@ -7,13 +7,14 @@ public class ManagerUi : MonoBehaviour
 	
 	public UiState _currentUiState { get; private set; } = UiState.SYSTEM;
 	public UASubState _currentSubUiState { get; private set; } = UASubState.GAMEPLAY;
+
 	public void Init(Event_Bus eventBus)
 	{
 		_eventBus = eventBus;
 		_eventBus.OnButtonClick += GetButtonTypes;
 		_eventBus.OnGameStateChanged += OnGameStateChanged;
 		_eventBus.OnInventaryPressed += OnInventoryRequest;
-		
+		_eventBus.OnPausePressed += OnPauseRequest;
 	}
 	
 	private void OnGameStateChanged(GameState newState)
@@ -21,15 +22,19 @@ public class ManagerUi : MonoBehaviour
 		switch (newState)
 		{
 			case GameState.GAME:
+			UiChangeRequest(UiState.GAME);
 				break;
 			case GameState.MENU:
+			UiChangeRequest(UiState.MENU);
 				break;
 			case GameState.LOADING:
+				UiChangeRequest(UiState.LOADING);
 				break;
 		}
 	}
 	private void  UiSubChangeRequest(UASubState newState)
 	{
+	Debug.Log("UiSubChangeRequest");
 		if (_currentUiState != UiState.GAME) return;
 		/*switch (newState)
 		{
@@ -43,6 +48,7 @@ public class ManagerUi : MonoBehaviour
 				UiChangeRequest(UiState.LOADING); 
 				break;
 		}*/
+		
 		_currentSubUiState = newState;
 		_eventBus.OnUiSubStateChangeTrigger(newState);
 	}
@@ -63,6 +69,19 @@ public class ManagerUi : MonoBehaviour
 		}
 		_currentUiState = newState;
 		_eventBus.OnUiStateChangeTrigger(newState);
+	}
+	private void OnPauseRequest()
+	{
+	
+		if (_currentSubUiState == UASubState.GAMEPLAY)
+		{
+		
+			UiSubChangeRequest(UASubState.PAUSE);
+		}
+		else if (_currentSubUiState == UASubState.PAUSE)
+		{
+			UiSubChangeRequest(UASubState.GAMEPLAY);
+		}
 	}
 	private void OnInventoryRequest()
 	{
@@ -107,5 +126,5 @@ public enum  UASubState
 {
 	GAMEPLAY = 0,
 	INVENTORY = 1,
-	pause = 2,
+	PAUSE = 2,
 }

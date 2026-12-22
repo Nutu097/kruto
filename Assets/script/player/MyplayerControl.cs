@@ -12,6 +12,7 @@ public class MyplayerControl : MonoBehaviour
 	[SerializeField] private PlayerShootController _shootController;
 	[SerializeField] private graund_detector _groundDetector;
 	[SerializeField] private INTERACTOR _interactor;
+
 	
 	
 
@@ -27,6 +28,7 @@ public class MyplayerControl : MonoBehaviour
 		_eventBus.OnLookPressed += OnLookInput;
 		_eventBus.OnSpacePressed += OnSpaceInput;
 		_eventBus.OnInteractPressed += OnInteractInput;
+		
 	}
 
 	private void OnDisable()

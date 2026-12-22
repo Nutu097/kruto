@@ -70,7 +70,7 @@ public class Enemy : NPCBAse
 		}
 		if (ONCheckNumberOfPoint())
 		{
-			Debug.Log("Found Point of Interest");
+			
 			ChangeState(AIState.Patrol);
 		}
 

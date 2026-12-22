@@ -13,6 +13,7 @@ public class Event_Bus
 	public event Action<UiState> OnUiStateChanged;
 	public event Action<UASubState> OnUiSubStateChanged;
 	public event Action OnInventaryPressed;
+	public event Action OnPausePressed;
 	public event Action<ButtonType> OnButtonClick;
 	public event Action OnInteractPressed;
 	
@@ -71,5 +72,10 @@ public class Event_Bus
 	{
 		OnInventaryPressed?.Invoke();
 		
+	}
+	public void OnPauseTrigger()
+	{
+	
+		OnPausePressed?.Invoke();
 	}
 }   
